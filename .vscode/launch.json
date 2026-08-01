@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Streamlit: Run MediPredict",
+      "type": "python",
+      "request": "launch",
+      "module": "streamlit",
+      "args": ["run", "DISEASE_PREDICATION/streamlit_app.py"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

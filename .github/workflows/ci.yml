@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r DISEASE_PREDICATION/requirements.txt
+
+      - name: Lint Python files
+        run: |
+          python -m pip install pyflakes
+          pyflakes DISEASE_PREDICATION/src DISEASE_PREDICATION/streamlit_app.py MediPredict/src
+
+      - name: Run quick smoke tests
+        run: |
+          python -m py_compile DISEASE_PREDICATION/src/*.py DISEASE_PREDICATION/streamlit_app.py MediPredict/src/*.py
