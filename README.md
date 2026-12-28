@@ -4,6 +4,8 @@ An **AI-powered healthcare prediction system** developed using Python, Machine L
 
 > ⚠️ **Disclaimer:** This project is developed for educational and research purposes only. It is not a substitute for professional medical diagnosis.
 
+🚀 **[Launch the live app](https://ai-powered-multi-disease-prediction-diagnosis-system-m6zdsbfbz.streamlit.app/)**
+
 ---
 
 ## 📌 Project Overview
