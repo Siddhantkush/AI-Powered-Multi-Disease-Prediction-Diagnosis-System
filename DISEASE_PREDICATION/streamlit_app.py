@@ -526,18 +526,24 @@ def show_history():
         st.info("No screening events yet.")
         return
 
+    def render_history_table(df):
+        st.markdown(
+            df.to_html(index=False, escape=True, classes="history-table", border=0),
+            unsafe_allow_html=True,
+        )
+
     tabs = st.tabs(["Symptoms", "Diabetes", "X-ray"])
     with tabs[0]:
         df = pd.DataFrame(st.session_state.history['disease'])
-        st.dataframe(df, use_container_width=True)
+        render_history_table(df)
         st.download_button("Download symptom history", df.to_csv(index=False).encode(), "symptoms_history.csv", "text/csv")
     with tabs[1]:
         df = pd.DataFrame(st.session_state.history['diabetes'])
-        st.dataframe(df, use_container_width=True)
+        render_history_table(df)
         st.download_button("Download diabetes history", df.to_csv(index=False).encode(), "diabetes_history.csv", "text/csv")
     with tabs[2]:
         df = pd.DataFrame(st.session_state.history['xray'])
-        st.dataframe(df, use_container_width=True)
+        render_history_table(df)
         st.download_button("Download x-ray history", df.to_csv(index=False).encode(), "xray_history.csv", "text/csv")
 
     if st.button("Clear history"):
